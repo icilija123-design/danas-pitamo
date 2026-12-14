@@ -180,7 +180,20 @@ footer{margin-top:28px;text-align:center;font:500 12px/1.6 var(--mono);color:var
 .badge{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--ink);padding:0 6px}
 .badge.red{color:var(--red);border-color:var(--red)}
 .um{font:500 13px var(--mono);color:var(--mute);margin-top:2px;word-break:break-all}
-.ua{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ua,.ca{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+.complain{margin-top:22px;border:2px dashed var(--ink);padding:10px 12px}
+.complain summary{cursor:pointer;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.complain .lbl{display:block;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:8px 0 4px}
+.complain select,.complain textarea,.aaf select,.aaf input{width:100%;font:16px/1.4 var(--serif);color:var(--ink);background:transparent;border:2px solid var(--ink);padding:8px;margin-bottom:10px}
+.aaf{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.aaf select,.aaf input{flex:1;min-width:150px;width:auto;margin:0}
+.gbf2{margin:0 0 18px;padding:12px;border:2px dashed var(--ink)}
+.gbf2>strong{display:block;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.exq{margin:10px 0}.exq .chips{margin:4px 0 0}
+.chip.static{cursor:default;display:inline-flex;align-items:center}
+.chip .delans{border:0;background:none;color:var(--red);font:700 16px var(--mono);cursor:pointer;padding:0 0 0 6px}
+.ctext{margin:6px 0;font-size:16px}
 
 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (hover:none){.btn:hover:not(:disabled){transform:none;box-shadow:4px 4px 0 var(--red)}.opt:hover:not(:disabled),.chip:hover:not(:disabled){background:transparent}}
@@ -235,7 +248,7 @@ const CONFIG = {
 
 /* ================= BANKA: I RUBRIKA ================= */
 const BANK_R1 = [
- {q:'Nabroji tri vrste životinja', ok:'pas,mačka,konj,krava,ovca,koza,svinja,kokoška,patka,guska,magarac,zec,lav,tigar,slon,zirafa,zebra,nosorog,nilski konj/hipopotam,majmun,gorila,šimpanza,medvjed,vuk,lisica,jelen,srna,divlja svinja/vepar,vjeverica,jež,krtica,miš,pacov/štakor,dabar,vidra,kuna,tvor,kornjača,zmija,gušter,krokodil,aligator,žaba,delfin,kit,foka,morž,ajkula,hobotnica,pčela,mrav,leptir,pauk,kamila,lama,kenguru,koala,panda,leopard,gepard,jaguar,ris,divokoza,hijena,šakal,rakun,lemur,tuljan,bizon,bivo,ovan,jarac,tele,pile,hrčak,vjeverica,lasica,puh,krt,ćuran,puž,bubamara,škorpion,pastuh,kobila,mačak,pitbul,vučjak'},
+ {q:'Nabroji tri vrste životinja', ok:'pas,mačka,konj,krava,ovca,koza,svinja,kokoška,patka,guska,magarac,zec,lav,tigar,slon,zirafa,zebra,nosorog,nilski konj/hipopotam,majmun,gorila,šimpanza,medvjed,vuk,lisica,jelen,srna,divlja svinja/vepar,vjeverica,jež,krtica,miš,pacov/štakor,dabar,vidra,kuna,tvor,kornjača,zmija,gušter,krokodil,aligator,žaba,delfin,kit,foka,morž,ajkula,hobotnica,pčela,mrav,leptir,pauk,kamila,lama,kenguru,koala,panda,leopard,gepard,jaguar,ris,divokoza,hijena,šakal,rakun,lemur,tuljan,bizon,bivo,ovan,jarac,tele,pile,hrčak,vjeverica,lasica,puh,krt,ćuran,puž,bubamara,škorpion,pastuh,kobila,mačak,pitbul,vučjak,psa,zeca,lava,vuka,slona,tigra,medvjeda,mačku,konja,kravu,ovcu,kozu,svinju,pile,orla,lisicu,vjevericu,jelena,srnu'},
  {q:'Nabroji tri vrste ptica', ok:'orao,sokol/soko,vrana,golub,vrabac,lastavica,roda,pelikan,labud,papagaj,pingvin,sova,ćuk,patka,guska,kokoška,petao,ćuran,paun,slavuj,kos,svraka,detlić,kukavica,ždral,galeb,flamingo,kolibri,noj,kondor,jastreb,lještarka,sjenica,češljugar,kanarinac,vuga,gavran,čavka,fazan,prepelica,jarebica,škanjac,ćuk,gnjurac,čaplja,kormoran,orao bjelorepan,ptica pjevica,zeba,crvendać,djetlić,šojka,divlja patka,lasta,liska,eja,dlijetlo'},
  {q:'Nabroji tri grada u Crnoj Gori', ok:'Podgorica,Cetinje,Nikšić,Bar,Budva,Kotor,Herceg Novi/Novi,Tivat,Ulcinj,Pljevlja,Bijelo Polje,Berane,Rožaje,Plav,Danilovgrad,Kolašin,Mojkovac,Žabljak,Andrijevica,Plužine,Šavnik,Petnjica,Gusinje,Tuzi,Zeta,Petrovac,Sutomore,Perast,Risan,Bečići,Sveti Stefan,Virpazar,Rijeka Crnojevića,Golubovci,Dobrota,Prčanj,Igalo,Kumbor,Zelenika,Cetinje'},
  {q:'Nabroji tri rijeke u Evropi', ok:'Dunav,Sava,Drina,Tara,Morača,Neretva,Rajna,Sena,Volga,Visla,Tisa,Drava,Una,Bosna,Vrbas,Lim,Ibar,Vardar,Po/Pad,Tajo,Ebro,Temza,Loara,Dnjepar,Don,Odra,Laba,Morava,Bojana,Ćehotina,Piva,Zeta,Cetina,Krka,Kupa,Garona,Rona,Dnjestar,Neva,Seina,Južna Morava,Zapadna Morava,Velika Morava,Dunavac,Pruth,Prut,Inn,Majna,Mozel,Visla,Bug,Njemen,Duero,Gvadalkivir,Tibar,Arno,Adiže,Ren,Rhein,Vltava,Dora'},
@@ -246,12 +259,12 @@ const BANK_R1 = [
  {q:'Nabroji tri planine na Balkanu', ok:'Durmitor,Prokletije,Bjelasica,Komovi,Lovćen,Sinjajevina,Orjen,Rumija,Vojnik,Maglić,Volujak,Zelengora,Jahorina,Bjelašnica,Trebević,Treskavica,Kopaonik,Zlatibor,Tara,Stara planina,Šar planina/Šara,Triglav,Velebit,Biokovo,Dinara,Vlašić,Romanija,Ozren,Fruška gora,Avala,Golija,Zlatar,Rtanj,Ljubišnja,Kamešnica,Čvrsnica,Prenj,Cincar,Igman,Olimp,Pelister,Korab,Vranica,Ljubičnja,Lisac,Kučka,Hajla,Visitor,Žijovo,Maja Jezerce,Rila,Pirin,Vitoša,Rodopi,Mosor,Učka,Papuk,Medvednica,Kozara,Majevica,Sutjeska,Lovćen,Prokletije,Bobotov kuk,Zeta'},
  {q:'Nabroji tri glavna grada u Evropi', ok:'Pariz,London,Berlin,Rim,Madrid,Lisabon,Beč,Prag,Budimpešta,Varšava,Atina,Sofija,Bukurešt,Beograd,Zagreb,Sarajevo,Skoplje,Tirana,Priština,Ljubljana,Bratislava,Amsterdam,Brisel,Bern,Kopenhagen,Stokholm,Oslo,Helsinki,Dablin,Moskva,Kijev,Minsk,Talin,Riga,Vilnjus,Valeta,Luksemburg,Rejkjavik,Podgorica,Kišinjev,Andora,Monako,Vaduz,San Marino,Vatikan,Nikozija'},
  {q:'Nabroji tri jela naše kuhinje', ok:'pršut/njeguški pršut,kačamak,cicvara,burek,ćevapi/ćevapčići,sarma,punjene paprike,pljeskavica,kajmak,raštan,japraci,grah/pasulj,ajvar,baklava,tufahije,riblja čorba,crni rižot,đuveč,gulaš,musaka,pita,krompiruša,zeljanica,sirnica,popara,podvarak,janjetina,jagnjetina ispod sača/ispod sača,ražnjići,tulumbe,sutlijaš,hurmašice,uštipci,proja,bosanski lonac,pečenje,gibanica,paprikaš,čorba,supa,pogača,punjene tikvice,pastrmka,lepinja,ćevap,kupus,škembići,kuvani kukuruz,sir,kaymak,krofne,palačinke,vitamin,riba,ražanj,teleća čorba,jagnjeća čorba,riža,ćufte,rolat,kifle,štrudla,jaja,suho meso,kastradina,njeguški sir,lazanje'},
- {q:'Nabroji tri sporta', ok:'fudbal,košarka,odbojka,rukomet,vaterpolo,tenis,plivanje,atletika,boks,karate,džudo,tekvondo,rvanje,gimnastika,skijanje,biciklizam,veslanje,jedrenje,golf,ragbi,hokej,stoni tenis,badminton,streljaštvo,mačevanje,šah,odbojka na pijesku,kajak,skok u vodu,košarka,pikado,bilijar,kuglanje,američki fudbal,bejzbol,kriket,surfanje,jahanje,triatlon,maraton,alpinizam,planinarenje,ronjenje,skokovi,trčanje,bacanje koplja,skok udalj,skok uvis,sambo,kikboks,mma,borilački sportovi,klizanje,sankanje,biatlon,curling,sumo,sportsko penjanje,padobranstvo,paraglajding,skeleton,bob'},
+ {q:'Nabroji tri sporta', ok:'fudbal,košarka,odbojka,rukomet,vaterpolo,tenis,plivanje,atletika,boks,karate,džudo,tekvondo,rvanje,gimnastika,skijanje,biciklizam,veslanje,jedrenje,golf,ragbi,hokej,stoni tenis,badminton,streljaštvo,mačevanje,šah,odbojka na pijesku,kajak,skok u vodu,košarka,pikado,bilijar,kuglanje,američki fudbal,bejzbol,kriket,surfanje,jahanje,triatlon,maraton,alpinizam,planinarenje,ronjenje,skokovi,trčanje,bacanje koplja,skok udalj,skok uvis,sambo,kikboks,mma,borilački sportovi,klizanje,sankanje,biatlon,curling,sumo,sportsko penjanje,padobranstvo,paraglajding,skeleton,bob,fudbal,mali fudbal,futsal,hendbal,kosarka,odbojka,badminton,hokej na ledu,hokej na travi,klizanje,rolanje,skejt,skejtbord,snoubord,skijaško trčanje,skijaški skokovi,fitnes,teretana,crossfit,aerobik,joga,pilates,dizanje tegova,pecanje,lov,parkur,motociklizam,automobilizam,formula 1,trka,džogiranje,hodanje'},
  {q:'Nabroji tri muzička instrumenta', ok:'gusle,harmonika,violina,gitara,klavir,bubanj/bubnjevi,truba,flauta,saksofon,klarinet,violončelo/čelo,harfa,tamburica/tambura,frula,svirala,trombon,bas gitara/bas,orgulje,mandolina,lutnja,ukulele,dvojnice,diple,šargija,saz,def,sintisajzer,usna harmonika,oboa,fagot,kontrabas,tuba,timpani,činele,ksilofon,gajde,zurle,zurna,dulcimer,kaval,ćemane,ćemanče,saksofon,bendžo,balalajka,citra,piano,klavir,bas,akordeon,violina,viola,rog,orgulje'},
  {q:'Nabroji tri vrste riba', ok:'orada,brancin/lubin,skuša,sardina,inćun/gavun,tuna,list,zubatac,šaran,pastrmka,smuđ,som,štuka,deverika,klen,mrena,kečiga,jegulja,ugor,losos,bakalar,sabljarka,palamida,arbun,cipal,škarpina,kantar,salpa,krap,bela riba,bukva,plotica,skobalj,ukljeva,bijela riba,jesetra,tolstolobik,amur,babuška,linjak,grgeč,patuljasti som,haringa,oslić,iverak,romb,trlja,ribica,riba mačka,riba kamenjarka,morski pas/ajkula,raža,lignja,sipa,dagnja,kamenica,hobotnica,skuša,zlatna ribica,kečiga,bjelica,lipljen,mladica,potočna pastrmka,kalifornijska pastrmka'},
  {q:'Nabroji tri države u Aziji', ok:'Kina,Japan,Indija,Koreja/Južna Koreja,Sjeverna Koreja,Tajland,Vijetnam,Indonezija,Filipini,Malezija,Singapur,Pakistan,Bangladeš,Iran,Irak,Turska,Saudijska Arabija,Izrael,Sirija,Jordan,Liban,Nepal,Mongolija,Kazahstan,Uzbekistan,Avganistan,Mjanmar,Kambodža,Laos,Šri Lanka,Butan,Katar,Ujedinjeni Arapski Emirati/UAE,Kuvajt,Oman,Jemen,Armenija,Gruzija,Azerbejdžan,Tajvan,Maldivi,Bahrein,Kirgistan,Tadžikistan,Turkmenistan,Brunej,Istočni Timor,Palestina,Cipar,Rusija'},
  {q:'Nabroji tri jezika', ok:'srpski,crnogorski,hrvatski,bosanski,engleski,njemački/nemački,francuski,španski,italijanski,portugalski,ruski,kineski,japanski,korejski,arapski,turski,grčki,poljski,češki,slovački,mađarski,rumunski,bugarski,makedonski,slovenački/slovenski,albanski,holandski,švedski,norveški,danski,finski,hindi,persijski,hebrejski,latinski,ukrajinski,bengalski,tajlandski,vijetnamski,urdu,svahili,gruzijski,jermenski,estonski,letonski,litvanski,islandski,irski,velški,katalonski,baskijski,malteški,esperanto,sanskrit,aramejski,jidiš,romski,slovenski'},
- {q:'Nabroji tri boje', ok:'crvena,plava,zelena,žuta,narandžasta,ljubičasta,roze/ružičasta,smeđa/braon,crna,bijela/bela,siva,tirkizna,zlatna,srebrna,bež,bordo,purpurna,indigo,maslinasta,krem,lila,koralna,tamnoplava,svjetloplava,svjetlozelena,tamnozelena,crvenkasta,limun žuta,limeta,magenta,cijan,ciklama,narandža,oker,sjena,ćilibar,kaki,sivkasta,sepija,kestenjasta,petrolej,vinska,vinsko crvena,čokoladna'}
+ {q:'Nabroji tri boje', ok:'crvena,plava,zelena,žuta,narandžasta,ljubičasta,roze/ružičasta,smeđa/braon,crna,bijela/bela,siva,tirkizna,zlatna,srebrna,bež,bordo,purpurna,indigo,maslinasta,krem,lila,koralna,tamnoplava,svjetloplava,svjetlozelena,tamnozelena,crvenkasta,limun žuta,limeta,magenta,cijan,ciklama,narandža,oker,sjena,ćilibar,kaki,sivkasta,sepija,kestenjasta,petrolej,vinska,vinsko crvena,čokoladna,kafena,kafa,teget,mint,pink,lavanda,tirkiz,sivo plava,zelenkasta,cimet,antracit,grafit,cinober,vanila,peskovna,bakarna,bronzana,maslinasto zelena,tamno plava,svijetlo plava,svijetlo zelena,tamno zelena,jarko crvena,tamno crvena,tamno siva,svijetlo siva'}
 ];
 
 /* ================= BANKA: II RUBRIKA ================= */
@@ -357,6 +370,22 @@ function same(a, b) {
   if (L < 5) return false;
   return lev(a, b) <= (L >= 10 ? 2 : 1);
 }
+// padeži i rodovi: "košarku" = "košarka", "plavo" = "plava", "tamna plava" = "plava"
+function stemWord(w) {
+  if (w.length <= 3) return w;
+  const s = w.replace(/(ovima|evima|ima|ama|om|em|og|eg|oj|ih|im|ov|ev)$/, '');
+  if (s !== w && s.length >= 3) return s;
+  const t2 = w.replace(/[aeiou]+$/, '');
+  return t2.length >= 3 ? t2 : w;
+}
+const stemP = s => s.split(' ').map(stemWord).join(' ');
+function match(n, a) {
+  if (same(n, a)) return true;
+  const sn = stemP(n), sa = stemP(a);
+  if (sn === sa || same(sn, sa)) return true;
+  const nw = sn.split(' ');
+  return nw.length > 1 && nw.length <= 4 && sa.indexOf(' ') < 0 && sa.length >= 4 && nw.some(w => w === sa || same(w, sa));
+}
 function ls(k, v) {
   try { if (v === undefined) { const x = localStorage.getItem(k); return x ? JSON.parse(x) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
   return null;
@@ -405,7 +434,7 @@ async function loadContent() {
 }
 
 /* ================= STANJE I PRIKAZ ================= */
-let content = null, TIMER = null;
+let content = null, TIMER = null, EXTRA = {}, R1LOG = [];
 const scores = {r1: 0, r2: 0, r3: 0, r4: 0};
 const MAX = {r1: 10 * 3 * 2, r2: 10, r3: 60, r4: 2 * 10};
 const app = $('#app'), tabsEl = $('#tabs');
@@ -595,6 +624,33 @@ const T = {
   dismiss: [`Odbaci zahtjev`, `Dismiss request`, `Отклонить запрос`],
   promptPw: [`Nova lozinka za {u} (najmanje 4 znaka):`, `New password for {u} (at least 4 characters):`, `Новый пароль для {u} (минимум 4 символа):`],
   resetsN: [`Zahtjevi za novu lozinku: {n}`, `Password reset requests: {n}`, `Запросов на сброс пароля: {n}`],
+  complainH: [`Žalba adminu`, `Complaint to the admin`, `Жалоба администратору`],
+  complainT: [`Smatraš da je neki tvoj odgovor bio tačan, a nije priznat, ili nešto drugo ne valja? Napiši adminu.`, `Do you think one of your answers was correct but not accepted, or something else is wrong? Tell the admin.`, `Считаешь, что твой ответ был верным, но не засчитан, или что-то ещё не так? Напиши администратору.`],
+  complainQ: [`Na šta se žališ?`, `What is it about?`, `О чём жалоба?`],
+  complainOther: [`Nešto drugo`, `Something else`, `Что-то другое`],
+  complainPh: [`Opiši šta ne valja…`, `Describe what is wrong…`, `Опиши, что не так…`],
+  complainSend: [`Pošalji žalbu`, `Send complaint`, `Отправить жалобу`],
+  complainOk: [`Žalba je poslata adminu. Hvala!`, `Complaint sent to the admin. Thank you!`, `Жалоба отправлена администратору. Спасибо!`],
+  yourAns: [`Odgovori`, `Answers`, `Ответы`],
+  aAnswersH: [`Prihvaćeni odgovori`, `Accepted answers`, `Принятые ответы`],
+  aAnswersT: [`Dodaj odgovor koji treba važiti kao tačan. Važi odmah i za sve buduće dane.`, `Add an answer that should count as correct. It applies immediately and on all future days.`, `Добавь ответ, который должен считаться верным. Действует сразу и во все будущие дни.`],
+  aAns: [`Tačan odgovor`, `Correct answer`, `Верный ответ`],
+  aAdd: [`Dodaj`, `Add`, `Добавить`],
+  aNone: [`Još nema dodatih odgovora.`, `No added answers yet.`, `Добавленных ответов пока нет.`],
+  complaintsH: [`Žalbe ({n})`, `Complaints ({n})`, `Жалобы ({n})`],
+  cNone: [`Nema otvorenih žalbi.`, `No open complaints.`, `Открытых жалоб нет.`],
+  accept: [`Prihvati odgovor`, `Accept answer`, `Принять ответ`],
+  acceptAward: [`Prihvati + bodovi`, `Accept + points`, `Принять + очки`],
+  promptAccept: [`Koje odgovore priznati? Odvoji zarezom (najviše 3):`, `Which answers to accept? Separate with commas (max 3):`, `Какие ответы засчитать? Через запятую (максимум 3):`],
+  cDismiss: [`Odbaci`, `Dismiss`, `Отклонить`],
+  err_no_user: [`Korisnik s tim imenom ne postoji.`, `No user with that name exists.`, `Пользователь с таким именем не существует.`],
+  err_bad_password: [`Pogrešna lozinka.`, `Wrong password.`, `Неверный пароль.`],
+  err_bad_backup: [`Fajl kopije nije ispravan.`, `The backup file is not valid.`, `Файл резервной копии недействителен.`],
+  backupH: [`Rezervna kopija`, `Backup`, `Резервная копия`],
+  backupT: [`Preuzmi kopiju naloga i bodova prije ponovnog pokretanja servera ili nove objave, pa je vrati poslije.`, `Download a copy of accounts and scores before restarting the server or redeploying, then restore it afterwards.`, `Скачай копию аккаунтов и очков перед перезапуском сервера или новой публикацией, а потом восстанови её.`],
+  backupDl: [`Preuzmi kopiju`, `Download backup`, `Скачать копию`],
+  backupUp: [`Vrati iz kopije`, `Restore from backup`, `Восстановить из копии`],
+  backupOk: [`Vraćeno: {u} naloga, {s} rezultata.`, `Restored: {u} accounts, {s} results.`, `Восстановлено: {u} аккаунтов, {s} результатов.`],
   badInput: [`Neispravan unos.`, `Invalid input.`, `Неверный ввод.`]
 };
 function t(k, p) {
@@ -740,7 +796,11 @@ async function afterLogin() {
   const r = await api('me');
   if (!r.ok) return authView('login', {}, errText(r.error));
   ME = r.user; GB = r.bonus || GB; TODAY_RES = r.today;
-  applyBonus(); applyStatic(); homeView();
+  await loadExtra(); applyBonus(); applyStatic(); homeView();
+}
+async function loadExtra() {
+  if (!API_ON || !TOKEN) return;
+  const r = await api('answers'); if (r.ok) EXTRA = r.extra || {};
 }
 async function logout() {
   await api('logout', {});
@@ -838,7 +898,7 @@ async function lbView(scope) {
 
 /* ---------- admin ---------- */
 async function adminView(msg = '') {
-  const r = await api('admin/users');
+  const [r, cr, ar] = await Promise.all([api('admin/users'), api('admin/complaints'), api('answers')]);
   if (!r.ok) { if (r.error === 'unauthorized') return authView('login', {}, errText(r.error)); return homeView(); }
   const nReq = r.users.filter(u => u.reset).length;
   const cards = r.users.map(u => {
@@ -856,6 +916,13 @@ async function adminView(msg = '') {
       </div>
     </div>`;
   }).join('');
+  const qs = [...new Set([...BANK_R1.map(x => x.q), ...content.r1.map(x => x.q)])];
+  const extra = (ar.ok && ar.extra) || {};
+  const extraRows = Object.keys(extra).filter(q => extra[q].length).map(q => `<div class="exq"><strong>${esc(q)}</strong><div class="chips">${extra[q].map(a => `<span class="chip static">${esc(a)}<button type="button" class="delans" data-q="${esc(q)}" data-a="${esc(a)}" aria-label="×">×</button></span>`).join('')}</div></div>`).join('') || `<p class="note">${t('aNone')}</p>`;
+  const answersHtml = `<div class="gbf2"><strong>${t('aAnswersH')}</strong><p class="note">${t('aAnswersT')}</p>
+    <form id="aaf" class="aaf"><select id="aaq">${qs.map(q => `<option value="${esc(q)}">${esc(q)}</option>`).join('')}</select><input id="aai" type="text" maxlength="60" placeholder="${esc(t('aAns'))}"><button class="mini" type="submit">${t('aAdd')}</button></form>${extraRows}</div>`;
+  const cl = (cr.ok && cr.complaints) || [], cById = Object.fromEntries(cl.map(c => [c.id, c]));
+  const complaintsHtml = `<div class="gbf2"><strong>${t('complaintsH', {n: cl.length})}</strong>${cl.length ? cl.map(c => `<div class="ucard"><div class="uh"><strong>${esc(c.username)}</strong><span class="badge">${esc(c.date)}</span></div>${c.q ? `<div class="um">${esc(c.q)}</div>` : ''}${c.answers.length ? `<div class="um">${t('yourAns')}: ${esc(c.answers.join(', '))}</div>` : ''}${c.text ? `<p class="ctext">${esc(c.text)}</p>` : ''}<div class="ca">${c.q ? `<button type="button" class="tbtn cact" data-a="accept" data-id="${c.id}">${t('accept')}</button><button type="button" class="tbtn cact" data-a="award" data-id="${c.id}">${t('acceptAward')}</button>` : ''}<button type="button" class="tbtn cact" data-a="drop" data-id="${c.id}">${t('cDismiss')}</button></div></div>`).join('') : `<p class="note">${t('cNone')}</p>`}</div>`;
   go(`<section class="card">
     <div class="kicker"><span>${t('adminH')}</span><span>${r.date}</span></div>
     <h2 class="q">${t('adminH')}</h2>
@@ -867,6 +934,10 @@ async function adminView(msg = '') {
       <button class="mini" type="submit">${t('save')}</button>
       <span class="okmsg" id="gm">${esc(msg)}</span>
     </form>
+    ${complaintsHtml}
+    ${answersHtml}
+    <div class="gbf2"><strong>${t('backupH')}</strong><p class="note">${t('backupT')}</p>
+      <div class="actions"><button type="button" class="tbtn" id="bkd">${t('backupDl')}</button><label class="tbtn" for="bku" style="cursor:pointer">${t('backupUp')}</label><input type="file" id="bku" accept="application/json,.json" hidden></div></div>
     <div class="users">${cards}</div>
     <div class="actions"><button class="btn ghost" id="bk" type="button">← ${t('back')}</button></div>
   </section>`, null, () => adminView());
@@ -875,6 +946,36 @@ async function adminView(msg = '') {
     e.preventDefault();
     const x = await api('admin/bonus', {id: null, r1: +$('#g1').value, r3: +$('#g3').value});
     if (x.ok) { GB = {r1: +$('#g1').value, r3: +$('#g3').value}; applyBonus(); adminView(t('saved2')); } else $('#gm').textContent = errText(x.error);
+  });
+  $('#bkd').onclick = async () => {
+    const x = await api('admin/export'); if (!x.ok) return adminView(errText(x.error));
+    const url = URL.createObjectURL(new Blob([JSON.stringify(x.backup)], {type: 'application/json'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'danas-pitamo-kopija-' + r.date + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+  $('#bku').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    let bk; try { bk = JSON.parse(await f.text()); } catch (_) { return adminView(errText('bad_backup')); }
+    const x = await api('admin/import', {backup: bk});
+    adminView(x.ok ? t('backupOk', {u: x.users, s: x.scores}) : errText(x.error));
+  };
+  $('#aaf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = $('#aai').value.trim(); if (!a) return;
+    const x = await api('admin/addanswer', {q: $('#aaq').value, answer: a});
+    adminView(x.ok ? t('saved2') : errText(x.error));
+  });
+  $$('.delans').forEach(b => b.onclick = async () => { const x = await api('admin/delanswer', {q: b.dataset.q, answer: b.dataset.a}); adminView(x.ok ? t('saved2') : errText(x.error)); });
+  $$('.cact').forEach(b => b.onclick = async () => {
+    const c = cById[b.dataset.id], a = b.dataset.a; let x;
+    if (a === 'drop') x = await api('admin/dropcomplaint', {id: c.id});
+    else {
+      const v = prompt(t('promptAccept'), c.answers.join(', ')); if (v === null) return;
+      const acc = v.split(',').map(s => s.trim()).filter(Boolean);
+      if (!acc.length) return adminView(t('badInput'));
+      x = await api('admin/resolve', {id: c.id, accept: acc, award: a === 'award'});
+    }
+    adminView(x && x.ok ? t('saved2') : errText(x && x.error));
   });
   const byId = Object.fromEntries(r.users.map(u => [u.id, u]));
   $$('.ua button').forEach(b => b.onclick = async () => {
@@ -920,7 +1021,7 @@ function intro() {
     <p class="max">${t('maxLine', {max: totalMax()})}</p>
     <button class="btn" id="go">${t('start')}</button>
   </section>`, null, intro);
-  $('#go').onclick = () => r1(0);
+  $('#go').onclick = async () => { R1LOG = []; await loadExtra(); r1(0); };
 }
 
 /* ---------- I rubrika ---------- */
@@ -930,7 +1031,7 @@ function evalList(vals, groups) {
     const n = norm(v);
     if (!n) return {v, st: 'empty'};
     let hit = -1;
-    for (let g = 0; g < groups.length && hit < 0; g++) if (groups[g].some(a => same(n, a))) hit = g;
+    for (let g = 0; g < groups.length && hit < 0; g++) if (groups[g].some(a => match(n, a))) hit = g;
     if (hit < 0) return {v, st: 'bad'};
     if (used.has(hit)) return {v, st: 'dup'};
     used.add(hit);
@@ -965,7 +1066,10 @@ function r1(i) {
   function submit() {
     if (done) return; done = true; clearTimer();
     const raw = list(item.ok), groups = raw.map(g => g.split('/').map(norm));
+    groups.push(...(EXTRA[item.q] || []).map(x => x.split('/').map(norm).filter(Boolean)).filter(g => g.length));
     const res = evalList(inputs.map(x => x.value), groups);
+    R1LOG[i] = {answers: inputs.map(x => x.value.trim()).filter(Boolean)};
+    ls('dp:r1log:' + TODAY + ':' + (ME ? ME.username : 'g'), R1LOG);
     inputs.forEach(x => x.disabled = true); $('#ok').disabled = true;
     scores.r1 += res.pts;
     const left = raw.map((g, idx) => idx).filter(idx => !res.used.has(idx));
@@ -1103,7 +1207,7 @@ function r4(i) {
   $('#f').addEventListener('submit', e => {
     e.preventDefault();
     const sv = norm($('#s').value), pv = norm($('#p').value);
-    const sOk = !!sv && [item.s, ...item.sa].map(norm).some(a => same(sv, a));
+    const sOk = !!sv && [item.s, ...item.sa].map(norm).some(a => match(sv, a));
     const pOk = !!pv && [item.p, ...item.pa].map(norm).some(a => same(pv, a));
     const pts = sOk && pOk ? CONFIG.R4_BOTH : sOk ? CONFIG.R4_SINGER : 0;
     scores.r4 += pts;
@@ -1134,6 +1238,8 @@ function results(fromSaved) {
   const total = scores.r1 + scores.r2 + scores.r3 + scores.r4, max = totalMax();
   const useServer = API_ON && ME;
   if (!useServer && !fromSaved) ls('dp:result:' + TODAY, {scores});
+  if (!R1LOG.length) R1LOG = ls('dp:r1log:' + TODAY + ':' + (ME ? ME.username : 'g')) || [];
+  const logAns = k => ((R1LOG[k] || {}).answers || []).join(', ');
   const st = streak(), pc = total / max;
   const rank = t('ranks')[pc < .2 ? 0 : pc < .4 ? 1 : pc < .6 ? 2 : pc < .8 ? 3 : 4], parts = t('parts'), keys = ['r1', 'r2', 'r3', 'r4'];
   const share = t('shareT', {n: DAYNUM + 1, t: total, m: max}) + '\n' + ['I', 'II', 'III', 'IV'].map((r, i) => `${r} ${scores[keys[i]]}/${MAX[keys[i]]}`).join(' · ');
@@ -1147,6 +1253,15 @@ function results(fromSaved) {
     <p class="note" id="sv"></p>
     <div class="actions"><button class="btn" id="sh" type="button">${t('copy')}</button>${useServer ? `<button class="btn ghost" id="lbb" type="button">${t('lb')}</button>` : ''}</div>
     <p class="next">${t('nextIn')} <b id="cd"></b></p>
+    ${useServer ? `<details class="complain" id="cm"><summary>${t('complainH')}</summary>
+      <p class="note">${t('complainT')}</p>
+      <form id="cf" novalidate>
+        <label class="lbl" for="cq">${t('complainQ')}</label>
+        <select id="cq"><option value="-1">${t('complainOther')}</option>${content.r1.map((x, k) => `<option value="${k}">${k + 1}. ${esc(x.q)}${logAns(k) ? ' — ' + esc(logAns(k)) : ''}</option>`).join('')}</select>
+        <textarea id="ct" maxlength="500" rows="3" placeholder="${esc(t('complainPh'))}"></textarea>
+        <p class="err" id="cer" role="alert"></p>
+        <button class="btn" type="submit" id="cs">${t('complainSend')}</button>
+      </form></details>` : ''}
   </section>`, 4, () => results(true));
   $('#sh').onclick = async () => {
     try { await navigator.clipboard.writeText(share); }
@@ -1154,6 +1269,15 @@ function results(fromSaved) {
     $('#sh').textContent = t('copied');
   };
   if (useServer) $('#lbb').onclick = () => lbView('today');
+  if (useServer) $('#cf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const qi = +$('#cq').value, tx = $('#ct').value.trim(), er = $('#cer'); er.className = 'err'; er.textContent = '';
+    if (qi < 0 && !tx) return;
+    $('#cs').disabled = true;
+    const r = await api('complaint', {date: TODAY, qi, q: qi >= 0 ? content.r1[qi].q : '', answers: qi >= 0 ? ((R1LOG[qi] || {}).answers || []) : [], text: tx});
+    $('#cs').disabled = false;
+    if (r.ok) { er.className = 'okmsg'; er.textContent = t('complainOk'); $('#ct').value = ''; } else er.textContent = errText(r.error);
+  });
   if (useServer && !fromSaved && !TODAY_RES) {
     api('score', {r1: scores.r1, r2: scores.r2, r3: scores.r3, r4: scores.r4}).then(r => {
       const el = $('#sv'); if (!el) return;
